@@ -1,12 +1,13 @@
 ## Welcome to the SES5.5-Ceph-Luminous wiki!
 
-### Admin node
-## Salt
-## Deepsea
+## Admin node
+### Salt
 
-### Monitor nodes
+### Deepsea
 
-### OSD nodes
+## Monitor nodes
 
-### Application nodes
+## OSD nodes
+
+## Application nodes
 
