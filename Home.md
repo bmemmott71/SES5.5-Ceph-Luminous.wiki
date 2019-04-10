@@ -1,10 +1,11 @@
-Welcome to the SES5.5-Ceph-Luminous wiki!
+## Welcome to the SES5.5-Ceph-Luminous wiki!
+### Salt
 
-### # Admin node
+### Admin node
 
-### # Monitor nodes
+### Monitor nodes
 
-### # OSD nodes
+### OSD nodes
 
-### # Application nodes
+### Application nodes
 
