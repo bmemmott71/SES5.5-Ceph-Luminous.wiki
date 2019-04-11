@@ -1,37 +1,30 @@
 '''Salt has a tendency to quickly fill up the /var/cache/salt/master/jobs directory
 
-;How to resolve:
-::;Used/Free inode information:
-::;;df -i
-
-::;Diskspace Used/Free information:
-::;;df –h
-
-::;Stop salt-master service:
-::;;systemctl stop salt-master
-
-::;How to reduce the size of the default job cache:
+::How to reduce the size of the default job cache:
 ::;;see: https://docs.saltstack.com/en/latest/topics/jobs/job_cache.html
 
-::;vi /etc/salt/master
+;Stop salt-master service:
+::''systemctl stop salt-master
+
+;vi /etc/salt/master
 ::;;job_cache: False
 ::;;keep_jobs: 1
 
-::;Verify config file with out # lines:
-::;;cat /etc/salt/master | grep -E "^[^#]"
+;Verify config file with out # lines:
+::''cat /etc/salt/master | grep -E "^[^#]"
 
-::;How to clear salt-master cache:
-::;;rm -rfv /var/cache/salt/master/jobs/*
+;How to clear salt-master cache:
+::''rm -rfv /var/cache/salt/master/jobs/*
 
-::;Count # of sub-directories:
-::;;watch "ls -al /var/cache/salt/master/jobs/ | wc -l"
+;Note: It can take some time to delete the cache, so monitor with:
+::''watch "ls -al /var/cache/salt/master/jobs/ | wc -l"
 
-::;Count # of sub-directories & Jobs:
-::;;find /var/cache/salt/master/jobs/ -name "*" | wc -l
+;;or count # of sub-directories & Jobs:
+::''find /var/cache/salt/master/jobs/ -name "*" | wc -l
 
-::;;How to change ownership of files/directories to salt:salt:
-::;;chown -R salt:salt /var/cache/salt/master/jobs/*
-::;;find /var/cache/salt/master/jobs -group root -name "*"
+;When done, start salt-master service:
+::''systemctl start salt-master
 
-::;;Start salt-master service:
-::;;systemctl start salt-master
+;How to change ownership of files/directories to salt:salt:
+::''chown -R salt:salt /var/cache/salt/master/jobs/*
+::''find /var/cache/salt/master/jobs -group root -name "*"
