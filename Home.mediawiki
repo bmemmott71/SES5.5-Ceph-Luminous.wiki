@@ -2,7 +2,7 @@
 
 ;Admin node
 ::;;Salt
-::[[Link How to enable debug logging for salt master minion|How to enable debug logging for salt master minion]]
+::[[How to enable debug logging for salt master minion|How to enable debug logging for salt master minion]]
 ::[[Which salt jobs are running and how to kill them|Which salt jobs are running and how to kill them]]
 
 ::;;Deepsea
