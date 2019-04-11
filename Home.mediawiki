@@ -1,9 +1,9 @@
-Welcome to the SES5.5-Ceph-Luminous wiki!
+'''Welcome to the SES5.5-Ceph-Luminous wiki!
 
 ;Admin node
-;;Salt
-[[Link How to enable debug logging for salt master minion|How to enable debug logging for salt master minion]]
-;;Deepsea
+::;;Salt
+::[[Link How to enable debug logging for salt master minion|How to enable debug logging for salt master minion]]
+::;;Deepsea
 
 ;Monitor nodes
 
