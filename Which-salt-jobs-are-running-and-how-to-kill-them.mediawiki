@@ -1,0 +1,10 @@
+Which salt jobs are running and how to kill them
+
+Which salt jobs are running:
+salt-run jobs.active
+salt-run jobs.lookup_jid <job id number>
+salt-run jobs.list_jobs
+
+How to kill salt jobs:
+salt '*' saltutil.kill_all_jobs
+salt '*' saltutil.kill_job <job id>
