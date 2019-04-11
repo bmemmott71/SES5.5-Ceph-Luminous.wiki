@@ -2,7 +2,7 @@
 
 ## Admin node
 ### Salt
-
+[[Link Text|nameofwikipage]]
 ### Deepsea
 
 ## Monitor nodes
