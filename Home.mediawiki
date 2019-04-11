@@ -2,7 +2,7 @@
 
 ## Admin node
 ### Salt
-[[Link Text|nameofwikipage]]
+[[Link How to enable debug logging for salt master minion|How to enable debug logging for salt master minion]]
 ### Deepsea
 
 ## Monitor nodes
