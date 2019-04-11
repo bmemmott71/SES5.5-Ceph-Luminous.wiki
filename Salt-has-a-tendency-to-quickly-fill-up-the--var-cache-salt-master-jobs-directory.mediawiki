@@ -1,0 +1,39 @@
+Salt has a tendency to quickly fill up the /var/cache/salt/master/jobs directory
+
+How to resolve:
+Stop salt-master service:
+  systemctl stop salt-master
+
+Reduce the size of the default job cache:
+See: https://docs.saltstack.com/en/latest/topics/jobs/job_cache.html
+  vi /etc/salt/master
+    job_cache: False
+    keep_jobs: 1
+
+Clear salt-master cache:
+  rm -rfv /var/cache/salt/master/jobs/*
+
+Start salt-master service:
+  systemctl start salt-master
+
+----
+
+  df -i
+  bmemmott4:/var/cache/salt/master/jobs # find . -name "*" |wc -l
+    1142418
+  bmemmott4:/var/cache/salt/master/jobs # find . -newermt "-24 hours" -print | wc -l10572
+
+  df –h
+  cat /etc/salt/master | grep -E "^[^#]"
+  find /var/cache/salt/master/jobs/ -name "*" | wc -l
+
+https://www.suse.com/support/kb/doc/?id=7022654
+
+----
+
+An additional temporary solution may be to simply intermittently change the ownership of all files in the salt master job cache recursively to salt:salt using for example:
+  chown -R salt:salt /var/cache/salt/master/jobs/*
+
+This will eventually be addressed with an update to DeepSea, currently to work around the issue create a CRON job that runs once per day (or multiple times per day if deemed necessary) that automatically removes all files older than one day from the salt masters jobs cache using something like the below examples:
+  /usr/bin/find /var/cache/salt/master/jobs/ -type f -mtime +1 -delete 2>&1 | logger -t salt-jobs
+  /usr/bin/find /var/cache/salt/master/jobs/ -type f -mtime +1 | xargs /usr/bin/rm 2>&1 | logger -t salt-jobs
